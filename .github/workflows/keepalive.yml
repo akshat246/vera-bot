@@ -1,0 +1,11 @@
+# Backup pinger so a Render free instance doesn't spin down (and lose memory).
+# GitHub cron can lag by several minutes — use cron-job.org (1-min) as the primary pinger.
+name: keepalive
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 60 "${{ secrets.BOT_URL }}/v1/healthz" || true

@@ -1,0 +1,7 @@
+expanded/
+tests/
+scripts/
+dataset/
+**/__pycache__
+*.md
+.env

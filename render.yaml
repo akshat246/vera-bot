@@ -1,0 +1,25 @@
+# Render Blueprint — free web service. Dashboard: New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: vera-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /v1/healthz
+    autoDeploy: false            # never redeploy (= wipe memory) during a test window
+    envVars:
+      - key: TEAM_NAME
+        value: Team Vera Prime
+      - key: TEAM_MEMBERS
+        value: Your Name
+      - key: CONTACT_EMAIL
+        value: you@example.com
+      - key: LLM_PROVIDERS
+        value: groq,gemini,cerebras
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CEREBRAS_API_KEY
+        sync: false
+      - key: SAME_VERSION_POLICY
+        value: reject

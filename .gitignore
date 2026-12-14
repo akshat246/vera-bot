@@ -1,0 +1,4 @@
+__pycache__/
+expanded/
+.env
+*.pyc
